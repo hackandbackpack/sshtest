@@ -411,12 +411,6 @@ class PentestReporter:
         'TERRAPIN': 'SSH Server Vulnerable to Terrapin Attacks'
     }
     
-    VULNERABILITY_DESCRIPTIONS = {
-        'CBC_CIPHERS': 'Weak Ciphers',
-        'WEAK_MACS': 'Weak MAC Algos', 
-        'WEAK_KEX': 'Weak Key Exchange',
-        'TERRAPIN': 'Terrapin Vulnerability'
-    }
     
     def __init__(self):
         self.results = []
@@ -455,12 +449,12 @@ class PentestReporter:
                 continue
                 
             title = self.VULNERABILITY_TITLES.get(vuln_type, vuln_type)
-            description = self.VULNERABILITY_DESCRIPTIONS.get(vuln_type, vuln_type)
             
             section = [title]
             
             for host_info in hosts:
-                host_line = f"Host Affected - {host_info['host']}:{host_info['port']} - {description}"
+                algorithms_str = ', '.join(host_info['algorithms'])
+                host_line = f"{host_info['host']}:{host_info['port']} - {algorithms_str}"
                 section.append(host_line)
             
             report_sections.append('\n'.join(section))
